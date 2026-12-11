@@ -5,7 +5,7 @@
 ]]
 
 cmake_minimum_required(VERSION 3.28)
-project(qemu_virt_rvi20u32 LANGUAGES C ASM)
+project(qemu_virt_rvi20u32 LANGUAGES C CXX ASM)
 enable_testing()
 
 include(../../../core/cmake/support.cmake)
@@ -14,7 +14,7 @@ rvbl_machine(LIBRARIES semihost uart_ns16550 RUNNERS qemu)
 
 rvbl_use(
   core/lib
-  core/lib/uart_semihost
+  core/lib/c/uart_semihost
   qemu/lib
   riscv/lib/abi
   riscv/lib/interrupt
