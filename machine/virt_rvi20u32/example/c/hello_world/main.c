@@ -13,7 +13,9 @@ int main(void)
     const char *hello = "Hello world!\n";
     const char *p = hello;
 
-    while (RVBL_REGISTER_READ(riscv_hart, privileged, &rvbl_riscv_hart_instance_0, mhartid) != 0) {
+    while (RVBL_REGISTER_FIELD_READ(
+               riscv_hart, privileged, &rvbl_riscv_hart_instance_0, mhartid, hartid
+           ) != 0) {
     }
 
     rvbl_semihost_initialize();

@@ -16,13 +16,13 @@ void rvbl_uart_ns16550_init(const struct rvbl_uart_ns16550_t *const instance) { 
 void rvbl_uart_ns16550_putc(const struct rvbl_uart_ns16550_t *const instance, const int c, void *p)
 {
     (void)p;
-    RVBL_REGISTER_WRITE(uart_ns16550, registers, instance, data, c);
+    RVBL_REGISTER_FIELD_WRITE(uart_ns16550, registers, instance, data, data, c);
 }
 
 int rvbl_uart_ns16550_getc(const struct rvbl_uart_ns16550_t *const instance, void *p)
 {
     (void)p;
-    return RVBL_REGISTER_READ(uart_ns16550, registers, instance, data);
+    return RVBL_REGISTER_FIELD_READ(uart_ns16550, registers, instance, data, data);
 }
 
 rvbl_bool_t rvbl_uart_ns16550_rx_ready(const struct rvbl_uart_ns16550_t *const instance, void *p)

@@ -25,6 +25,9 @@
                     "width": 32,
                     "on_reset": {
                         "value": "0"
+                    },
+                    "fields": {
+                        "data": {}
                     }
                 },
                 "line_status": {
