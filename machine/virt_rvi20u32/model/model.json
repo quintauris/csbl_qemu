@@ -1,116 +1,144 @@
 {
     "$schema": "../../../../machine/meta/machine.schema.json",
-    "name": "qemu_virt",
     "$comment": "Copyright 2026 Quintauris GmbH. Licensed under the Apache License, Version 2.0 (the \"License\", https://www.apache.org/licenses/LICENSE-2.0)",
     "meta_model_version": "0.0.1",
-    "word_size": 32,
     "declarations": {
-        "rvi20u32": {
-            "import": "riscv/model/rvi20u32/model.json"
-        },
-        "aclint": {
-            "import": "riscv/model/aclint/model.json",
-            "substitutions": {
-                "MTIMER_TIME_OFFSET": "0xBFF8",
-                "MTIMER_COMPARE_OFFSET": "0x4000",
-                "MSWI_MSIP_OFFSET": "0x0000",
-                "SSWI_SETSSIP_OFFSET": "0x0000"
-            }
-        },
-        "ns16550": {
-            "import": "qemu/model/ns16550/model.json"
-        }
-    },
-    "memory_map": {
-        "rom0": {
-            "offset": "0x20000000",
-            "size": "16K",
-            "write": false,
-            "execute": true,
-            "default": {
-                "register": {
-                    "class": "memory_mapped"
+        "cpu": {
+            "thread_group": {
+                "word_size": 32,
+                "declarations": {
+                    "rvi20u32": {
+                        "import": "riscv/model/rvi20u32/model.json"
+                    },
+                    "riscv_privileged": {
+                        "import": "riscv/model/privileged/model.json"
+                    },
+                    "riscv_privileged_32": {
+                        "import": "riscv/model/privileged/model_32.json"
+                    },
+                    "aclint": {
+                        "import": "riscv/model/aclint/model.json",
+                        "substitutions": {
+                            "MTIMER_TIME_OFFSET": "0xBFF8",
+                            "MTIMER_COMPARE_OFFSET": "0x4000",
+                            "MSWI_MSIP_OFFSET": "0x0000",
+                            "SSWI_SETSSIP_OFFSET": "0x0000"
+                        }
+                    },
+                    "ns16550": {
+                        "import": "qemu/model/ns16550/model.json"
+                    }
+                },
+                "architecture": {
+                    "instruction_set": "RV32I",
+                    "endianness": "little",
+                    "extensions": [],
+                    "addressables": {
+                        "privileged": {
+                            "instance_of": "riscv_privileged",
+                            "addressable": {}
+                        },
+                        "privileged_32": {
+                            "instance_of": "riscv_privileged_32",
+                            "addressable": {}
+                        }
+                    }
+                },
+                "memory_map": {
+                    "rom0": {
+                        "offset": "0x20000000",
+                        "size": "16K",
+                        "write": false,
+                        "execute": true,
+                        "default": {
+                            "register": {
+                                "class": "memory_mapped"
+                            }
+                        }
+                    },
+                    "flash0": {
+                        "offset": "0x20000000 + 16K",
+                        "size": "4M - 16K",
+                        "write": false,
+                        "default": {
+                            "register": {
+                                "class": "memory_mapped"
+                            }
+                        }
+                    },
+                    "ram0": {
+                        "offset": "0x80000000",
+                        "size": "12M",
+                        "execute": true,
+                        "default": {
+                            "register": {
+                                "class": "memory_mapped"
+                            }
+                        }
+                    }
+                },
+                "peripherals": {
+                    "aclint_default": {
+                        "instance_of": "aclint",
+                        "peripheral": {
+                            "base": "0x02000000"
+                        },
+                        "substitutions": {
+                            "HART_COUNT": "1"
+                        }
+                    },
+                    "uart_default": {
+                        "instance_of": "ns16550",
+                        "peripheral": {
+                            "base": "0x10000000",
+                            "substitutions": {
+                                "RESET": "default"
+                            }
+                        }
+                    }
+                },
+                "reset_types": {
+                    "default": {
+                        "description": {
+                            "content-type": "text/plain",
+                            "content": "Default machine reset."
+                        }
+                    }
+                },
+                "parameters": {
+                    "mtime_frequency": {
+                        "stage": "compile",
+                        "class": "uint32",
+                        "value": "10m"
+                    },
+                    "hart_count": {
+                        "stage": "compile",
+                        "class": "uint32",
+                        "value": "1"
+                    },
+                    "cache_instructions_supported": {
+                        "stage": "compile",
+                        "class": "uint32",
+                        "value": "0"
+                    }
+                },
+                "mappings": {
+                    "reset_values": {
+                        "@ns16550/addressables/registers/registers/data": {
+                            "default": {
+                                "value": "0"
+                            }
+                        }
+                    }
                 }
             }
-        },
-        "flash0": {
-            "offset": "0x20000000 + 16K",
-            "size": "4M - 16K",
-            "write": false,
-            "default": {
-                "register": {
-                    "class": "memory_mapped"
-                }
-            }
-        },
-        "ram0": {
-            "offset": "0x80000000",
-            "size": "12M",
-            "execute": true,
-            "default": {
-                "register": {
-                    "class": "memory_mapped"
-                }
-            }
         }
     },
-    "peripherals": {
-        "0": {
-            "instance_of": "rvi20u32",
-            "peripheral": {
-                "base": "0"
-            }
-        },
-        "aclint_default": {
-            "instance_of": "aclint",
-            "peripheral": {
-                "base": "0x02000000"
-            },
-            "substitutions": {
-                "HART_COUNT": "1"
-            }
-        },
-        "uart_default": {
-            "instance_of": "ns16550",
-            "peripheral": {
-                "base": "0x10000000",
-                "substitutions": {
-                    "RESET": "default"
-                }
-            }
-        }
-    },
-    "reset_types": {
-        "default": {
-            "description": {
-                "content-type": "text/plain",
-                "content": "Default machine reset."
-            }
-        }
-    },
-    "parameters": {
-        "mtime_frequency": {
-            "stage": "compile",
-            "class": "uint32",
-            "value": "10m"
-        },
-        "hart_count": {
-            "stage": "compile",
-            "class": "uint32",
-            "value": "1"
-        },
-        "cache_instructions_supported": {
-            "stage": "compile",
-            "class": "uint32",
-            "value": "0"
-        }
-    },
-    "mappings": {
-        "reset_values": {
-            "@ns16550/addressables/registers/registers/data": {
-                "default": {
-                    "value": "0"
-                }
+    "thread_groups": {
+        "riscv_hart": {
+            "instance_of": "cpu",
+            "thread_group": {
+                "thread_count": 1
             }
         }
     }
