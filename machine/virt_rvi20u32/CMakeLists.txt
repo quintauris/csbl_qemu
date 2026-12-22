@@ -10,9 +10,9 @@ enable_testing()
 
 include(../../../core/cmake/support.cmake)
 
-rvbl_machine(LIBRARIES semihost uart_ns16550 RUNNERS qemu)
+csbl_machine(LIBRARIES semihost uart_ns16550 RUNNERS qemu)
 
-rvbl_use(
+csbl_use(
   core/lib
   core/lib/c/uart_semihost
   qemu/lib

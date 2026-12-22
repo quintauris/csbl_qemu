@@ -4,26 +4,26 @@
  * https://www.apache.org/licenses/LICENSE-2.0
  */
 
-#include "rvbl/machine/rvbl_machine.h"
-#include "rvbl/test/rvbl_test.h"
-#include "rvbl/uart/rvbl_uart_ns16550.h"
+#include "csbl/machine/csbl_machine.h"
+#include "csbl/test/csbl_test.h"
+#include "csbl/uart/csbl_uart_ns16550.h"
 
 int main(void)
 {
     const char *message = "PASS\n";
 
-    rvbl_hart_hang_if_not(0);
-    rvbl_test_initialize();
+    csbl_hart_hang_if_not(0);
+    csbl_test_initialize();
 
-    rvbl_uart_ns16550.init(&rvbl_uart_ns16550_instance_uart_default);
+    csbl_uart_ns16550.init(&csbl_uart_ns16550_instance_uart_default);
 
     for (const char *i = message; *i != '\0'; ++i) {
-        while (!rvbl_uart_ns16550.tx_ready(&rvbl_uart_ns16550_instance_uart_default, NULL)) {
+        while (!csbl_uart_ns16550.tx_ready(&csbl_uart_ns16550_instance_uart_default, NULL)) {
         }
-        rvbl_uart_ns16550.putc(&rvbl_uart_ns16550_instance_uart_default, *i, NULL);
+        csbl_uart_ns16550.putc(&csbl_uart_ns16550_instance_uart_default, *i, NULL);
     }
 
-    rvbl_semihost_exit(rvbl_semihost_exit_code_success);
+    csbl_semihost_exit(csbl_semihost_exit_code_success);
 
     return 0;
 }

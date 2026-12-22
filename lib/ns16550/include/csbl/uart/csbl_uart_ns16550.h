@@ -9,16 +9,16 @@
 ///
 /// Implements NS16550 UART interface.
 
-#ifndef RVBL_UART_NS_16550_H
-#define RVBL_UART_NS_16550_H
+#ifndef CSBL_UART_NS_16550_H
+#define CSBL_UART_NS_16550_H
 
-/// == <rvbl_uart_ns16550.h>
+/// == <csbl_uart_ns16550.h>
 
-#include "rvbl/uart/rvbl_uart.h"
+#include "csbl/uart/csbl_uart.h"
 
-/// === Global `rvbl_uart_ns16550`
+/// === Global `csbl_uart_ns16550`
 ///
 /// Set of function pointers implementing access to NS16550 UART device.
-extern const rvbl_uart rvbl_uart_ns16550;
+extern const csbl_uart csbl_uart_ns16550;
 
 #endif

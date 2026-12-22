@@ -4,7 +4,7 @@
   https://www.apache.org/licenses/LICENSE-2.0
 ]]
 
-rvbl_executable(
+csbl_executable(
   NAME
   hello_world
   SOURCES

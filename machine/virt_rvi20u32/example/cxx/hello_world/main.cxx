@@ -5,7 +5,7 @@
  */
 
 extern "C" {
-#include "rvbl/semihost/rvbl_semihost.h"
+#include "csbl/semihost/csbl_semihost.h"
 #define NANOPRINTF_IMPLEMENTATION
 #define NANOPRINTF_USE_FLOAT_FORMAT_SPECIFIERS 0
 #define NANOPRINTF_USE_FIELD_WIDTH_FORMAT_SPECIFIERS 1
@@ -18,22 +18,22 @@ extern "C" {
 #include "nanoprintf.h"
 }
 
-#include "rvbl/machine/rvbl_machine.hpp"
+#include "csbl/machine/csbl_machine.hpp"
 
-static void rvbl_test_putc(int c, void *)
+static void csbl_test_putc(int c, void *)
 {
-    rvbl::machine::uart_ns16550_uart_default.registers.data.store(c);
+    csbl::machine::uart_ns16550_uart_default.registers.data.store(c);
 }
 
 int main(void)
 {
-    const auto hart = rvbl::machine::riscv_hart_0.privileged.mhartid.load();
+    const auto hart = csbl::machine::riscv_hart_0.privileged.mhartid.load();
 
-    rvbl_semihost_initialize();
+    csbl_semihost_initialize();
 
-    npf_pprintf(rvbl_test_putc, NULL, "Hello world from HART %d!", hart);
+    npf_pprintf(csbl_test_putc, NULL, "Hello world from HART %d!", hart);
 
-    rvbl_semihost_exit(rvbl_semihost_exit_code_success);
+    csbl_semihost_exit(csbl_semihost_exit_code_success);
 
     return 0;
 }
